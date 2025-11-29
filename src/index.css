@@ -1,0 +1,248 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* New premium palette - soft cream background with bold blue-purple accents */
+    --background: 30 100% 97%;
+    /* #FFF7EE */
+    --background-gradient-start: 30 100% 97%;
+    --background-gradient-end: 30 50% 95%;
+    --foreground: 0 0% 16%;
+    /* #2A2A2A */
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 16%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 16%;
+
+    /* Primary: Bold blue-purple #4318FF */
+    --primary: 250 100% 55%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 250 100% 65%;
+    --primary-glow: 250 100% 75%;
+
+    /* Secondary: Same as primary for consistency */
+    --secondary: 250 100% 55%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Accent: Same as primary for consistency */
+    --accent: 250 100% 55%;
+    --accent-foreground: 0 0% 100%;
+    --accent-light: 250 100% 65%;
+
+    --muted: 30 20% 90%;
+    --muted-foreground: 0 0% 50%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 20% 85%;
+    --input: 30 20% 85%;
+    --ring: 250 100% 55%;
+
+    --radius: 0.5rem;
+
+    /* Premium Gradients - using new color scheme */
+    --gradient-primary: linear-gradient(135deg, hsl(250 100% 55%) 0%, hsl(250 100% 65%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(30 100% 97%) 0%, hsl(30 50% 95%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(250 100% 55%) 0%, hsl(250 100% 65%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100% / 0.9), hsl(30 50% 98% / 0.8));
+
+    /* Glassmorphism */
+    --glass-bg: hsl(0 0% 100% / 0.9);
+    --glass-border: hsl(250 100% 55% / 0.1);
+    --glass-shadow: 0 8px 32px hsl(250 100% 55% / 0.05);
+
+    /* Shadows - Premium depth */
+    --shadow-subtle: 0 2px 8px hsl(0 0% 0% / 0.05);
+    --shadow-medium: 0 4px 20px hsl(0 0% 0% / 0.1);
+    --shadow-strong: 0 12px 40px hsl(0 0% 0% / 0.15);
+    --shadow-glow: 0 0 30px hsl(250 100% 55% / 0.2);
+    --shadow-glow-hover: 0 0 40px hsl(250 100% 55% / 0.4);
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .dark {
+    --background: 30 100% 5%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 250 100% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 250 100% 60%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 30 20% 15%;
+    --muted-foreground: 0 0% 70%;
+    --accent: 250 100% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 20% 15%;
+    --input: 30 20% 15%;
+    --ring: 250 100% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display font-semibold;
+  }
+
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl leading-tight;
+  }
+
+  h2 {
+    @apply text-3xl md:text-4xl lg:text-5xl leading-tight;
+  }
+
+  h3 {
+    @apply text-2xl md:text-3xl leading-snug;
+  }
+}
+
+@layer components {
+
+  /* Premium gradient background */
+  .gradient-bg {
+    background: linear-gradient(135deg, hsl(var(--background-gradient-start)) 0%, hsl(var(--background-gradient-end)) 100%);
+  }
+
+  /* Glassmorphism navbar */
+  .glass-nav {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+
+  .glass-nav.scrolled {
+    background: hsl(0 0% 100% / 0.95);
+    border-bottom: 1px solid hsl(var(--border));
+  }
+
+  /* Premium card with glassmorphism */
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-medium);
+    transition: var(--transition-smooth);
+  }
+
+  .glass-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-strong);
+    border-color: hsl(var(--secondary) / 0.4);
+  }
+
+  /* Floating card animation */
+  .card-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  /* Premium button with glow */
+  .btn-premium {
+    position: relative;
+    transition: var(--transition-smooth);
+  }
+
+  .btn-premium::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    box-shadow: var(--shadow-glow);
+  }
+
+  .btn-premium:hover {
+    transform: scale(1.05);
+  }
+
+  .btn-premium:hover::before {
+    opacity: 1;
+    box-shadow: var(--shadow-glow-hover);
+  }
+
+  /* Highlighted text - Prodloop style */
+  .text-highlight {
+    background: linear-gradient(135deg, hsl(var(--secondary)) 0%, hsl(var(--accent)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 800;
+  }
+
+  /* Scroll reveal animations */
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  .scroll-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Metrics card */
+  .metrics-card {
+    background: linear-gradient(145deg, hsl(0 0% 100%), hsl(240 30% 98%));
+    border: 1px solid hsl(var(--border));
+    border-radius: calc(var(--radius) + 4px);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-medium);
+  }
+
+  /* Badge with gradient */
+  .badge-gradient {
+    background: var(--gradient-primary);
+    color: white;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+  }
+}
